@@ -1,0 +1,12 @@
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <material name="diy_blue"><color rgba="0.20 0.42 0.72 1.0"/></material>
+  <material name="diy_plywood"><color rgba="0.72 0.58 0.40 1.0"/></material>
+  <material name="dark_black"><color rgba="0.12 0.12 0.12 1.0"/></material>
+  <material name="rubber_black"><color rgba="0.16 0.16 0.16 1.0"/></material>
+  <material name="plain_grey"><color rgba="0.60 0.60 0.60 1.0"/></material>
+  <material name="link_yellow"><color rgba="0.88 0.68 0.15 1.0"/></material>
+  <material name="link_teal"><color rgba="0.35 0.60 0.65 1.0"/></material>
+  <material name="pcb_green"><color rgba="0.12 0.52 0.22 1.0"/></material>
+  <material name="battery_red"><color rgba="0.75 0.18 0.18 1.0"/></material>
+  <material name="lidar_dark"><color rgba="0.18 0.20 0.24 1.0"/></material>
+</robot>

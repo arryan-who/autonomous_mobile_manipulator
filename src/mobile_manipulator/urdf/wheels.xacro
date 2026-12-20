@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="drive_wheel" params="prefix x_pos y_pos">
+    <link name="${prefix}_wheel_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+        <geometry><cylinder radius="0.10" length="0.06"/></geometry>
+        <material name="rubber_black"/>
+      </visual>
+      <visual>
+        <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+        <geometry><cylinder radius="0.035" length="0.065"/></geometry>
+        <material name="link_yellow"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+        <geometry><cylinder radius="0.10" length="0.06"/></geometry>
+      </collision>
+      <xacro:inertial_cylinder mass="1.5" length="0.06" radius="0.10">
+        <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+      </xacro:inertial_cylinder>
+    </link>
+
+    <joint name="${prefix}_wheel_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${prefix}_wheel_link"/>
+      <origin xyz="${x_pos} ${y_pos} 0.0" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+      <dynamics damping="0.2" friction="0.1"/>
+    </joint>
+
+    <gazebo reference="${prefix}_wheel_link">
+      <mu1>1.2</mu1>
+      <mu2>0.8</mu2>
+      <kp>1000000.0</kp>
+      <kd>100.0</kd>
+    </gazebo>
+  </xacro:macro>
+
+  <!-- Place all 4 wheels around the chassis -->
+  <xacro:drive_wheel prefix="front_left"  x_pos="0.18"  y_pos="0.23"/>
+  <xacro:drive_wheel prefix="front_right" x_pos="0.18"  y_pos="-0.23"/>
+  <xacro:drive_wheel prefix="rear_left"   x_pos="-0.18" y_pos="0.23"/>
+  <xacro:drive_wheel prefix="rear_right"  x_pos="-0.18" y_pos="-0.23"/>
+</robot>
