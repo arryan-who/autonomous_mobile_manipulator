@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot name="mobile_manipulator">
+
+  <group name="arm">
+    <chain base_link="arm_mount_plate" tip_link="gripper_tcp_link"/>
+  </group>
+
+  <group name="gripper">
+    <joint name="left_finger_joint"/>
+    <joint name="right_finger_joint"/>
+  </group>
+
+  <group_state name="home" group="arm">
+    <joint name="arm_base_yaw_joint" value="0.0"/>
+    <joint name="shoulder_pitch_joint" value="-0.35"/>
+    <joint name="elbow_pitch_joint" value="1.55"/>
+    <joint name="wrist_pitch_joint" value="0.37"/>
+  </group_state>
+
+  <group_state name="ready" group="arm">
+    <joint name="arm_base_yaw_joint" value="0.0"/>
+    <joint name="shoulder_pitch_joint" value="0.0"/>
+    <joint name="elbow_pitch_joint" value="1.35"/>
+    <joint name="wrist_pitch_joint" value="0.22"/>
+  </group_state>
+
+  <group_state name="pre_grasp" group="arm">
+    <joint name="arm_base_yaw_joint" value="0.0"/>
+    <joint name="shoulder_pitch_joint" value="0.50"/>
+    <joint name="elbow_pitch_joint" value="1.45"/>
+    <joint name="wrist_pitch_joint" value="-0.38"/>
+  </group_state>
+
+  <group_state name="grasp" group="arm">
+    <joint name="arm_base_yaw_joint" value="0.0"/>
+    <joint name="shoulder_pitch_joint" value="0.88"/>
+    <joint name="elbow_pitch_joint" value="1.35"/>
+    <joint name="wrist_pitch_joint" value="-0.66"/>
+  </group_state>
+
+  <group_state name="carry" group="arm">
+    <joint name="arm_base_yaw_joint" value="0.0"/>
+    <joint name="shoulder_pitch_joint" value="-0.10"/>
+    <joint name="elbow_pitch_joint" value="1.45"/>
+    <joint name="wrist_pitch_joint" value="0.22"/>
+  </group_state>
+
+  <group_state name="open" group="gripper">
+    <joint name="left_finger_joint" value="0.040"/>
+    <joint name="right_finger_joint" value="0.040"/>
+  </group_state>
+
+  <group_state name="closed" group="gripper">
+    <joint name="left_finger_joint" value="0.014"/>
+    <joint name="right_finger_joint" value="0.014"/>
+  </group_state>
+
+  <end_effector name="parallel_gripper" parent_link="gripper_tcp_link" group="gripper" parent_group="arm"/>
+
+  <disable_collisions link1="base_link" link2="arm_mount_plate" reason="Adjacent"/>
+  <disable_collisions link1="base_link" link2="front_left_wheel_link" reason="Adjacent"/>
+  <disable_collisions link1="base_link" link2="front_right_wheel_link" reason="Adjacent"/>
+  <disable_collisions link1="base_link" link2="rear_left_wheel_link" reason="Adjacent"/>
+  <disable_collisions link1="base_link" link2="rear_right_wheel_link" reason="Adjacent"/>
+  <disable_collisions link1="base_link" link2="lidar_mount_link" reason="Adjacent"/>
+  <disable_collisions link1="base_link" link2="camera_mast_link" reason="Adjacent"/>
+  <disable_collisions link1="base_link" link2="imu_link" reason="Adjacent"/>
+  <disable_collisions link1="lidar_mount_link" link2="lidar_link" reason="Adjacent"/>
+  <disable_collisions link1="camera_mast_link" link2="camera_link" reason="Adjacent"/>
+  <disable_collisions link1="lidar_mount_link" link2="camera_mast_link" reason="Never"/>
+  <disable_collisions link1="arm_mount_plate" link2="arm_pedestal_link" reason="Adjacent"/>
+  <disable_collisions link1="arm_pedestal_link" link2="vertical_column_link" reason="Adjacent"/>
+  <disable_collisions link1="vertical_column_link" link2="upper_arm_link" reason="Adjacent"/>
+  <disable_collisions link1="upper_arm_link" link2="forearm_link" reason="Adjacent"/>
+  <disable_collisions link1="forearm_link" link2="gripper_base_link" reason="Adjacent"/>
+  <disable_collisions link1="gripper_base_link" link2="left_finger_link" reason="Adjacent"/>
+  <disable_collisions link1="gripper_base_link" link2="right_finger_link" reason="Adjacent"/>
+  <disable_collisions link1="left_finger_link" link2="right_finger_link" reason="Default"/>
+</robot>
