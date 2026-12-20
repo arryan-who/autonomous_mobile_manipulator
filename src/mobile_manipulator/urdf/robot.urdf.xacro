@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<robot name="mobile_manipulator" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Shared colors and inertia helpers -->
+  <xacro:include filename="$(find mobile_manipulator)/urdf/materials.xacro"/>
+  <xacro:include filename="$(find mobile_manipulator)/urdf/inertia.xacro"/>
+
+  <!-- Mobile base and wheels -->
+  <xacro:include filename="$(find mobile_manipulator)/urdf/chassis.xacro"/>
+  <xacro:include filename="$(find mobile_manipulator)/urdf/wheels.xacro"/>
+
+  <!-- Arm mount, 4-DOF arm, and 2-finger gripper -->
+  <xacro:include filename="$(find mobile_manipulator)/urdf/arm_mount.xacro"/>
+  <xacro:include filename="$(find mobile_manipulator)/urdf/arm.xacro"/>
+  <xacro:include filename="$(find mobile_manipulator)/urdf/gripper.xacro"/>
+
+  <!-- Sensors -->
+  <xacro:include filename="$(find mobile_manipulator)/urdf/lidar.xacro"/>
+  <xacro:include filename="$(find mobile_manipulator)/urdf/camera.xacro"/>
+  <xacro:include filename="$(find mobile_manipulator)/urdf/imu.xacro"/>
+
+  <!-- Gazebo drive and ros2_control plugins -->
+  <xacro:include filename="$(find mobile_manipulator)/urdf/control.xacro"/>
+
+</robot>
