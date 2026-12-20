@@ -1,0 +1,86 @@
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- Upper arm (Joint 2: shoulder pitch) -->
+  <link name="upper_arm_link">
+    <visual>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <geometry><box size="0.065 0.055 0.30"/></geometry>
+      <material name="link_yellow"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0.30" rpy="0 0 0"/>
+      <geometry><box size="0.075 0.085 0.075"/></geometry>
+      <material name="dark_black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+      <geometry><box size="0.06 0.06 0.30"/></geometry>
+    </collision>
+    <xacro:inertial_box mass="1.2" x="0.06" y="0.06" z="0.30">
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+    </xacro:inertial_box>
+  </link>
+
+  <joint name="shoulder_pitch_joint" type="revolute">
+    <parent link="vertical_column_link"/>
+    <child link="upper_arm_link"/>
+    <origin xyz="0 0 0.18" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="50.0" velocity="1.5"/>
+    <dynamics damping="0.5" friction="0.1"/>
+  </joint>
+
+  <!-- Forearm (Joint 3: elbow pitch) -->
+  <link name="forearm_link">
+    <visual>
+      <origin xyz="0 0 0.13" rpy="0 0 0"/>
+      <geometry><box size="0.055 0.048 0.26"/></geometry>
+      <material name="link_teal"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0.26" rpy="0 0 0"/>
+      <geometry><box size="0.065 0.075 0.065"/></geometry>
+      <material name="dark_black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.13" rpy="0 0 0"/>
+      <geometry><box size="0.05 0.05 0.26"/></geometry>
+    </collision>
+    <xacro:inertial_box mass="0.8" x="0.05" y="0.05" z="0.26">
+      <origin xyz="0 0 0.13" rpy="0 0 0"/>
+    </xacro:inertial_box>
+  </link>
+
+  <joint name="elbow_pitch_joint" type="revolute">
+    <parent link="upper_arm_link"/>
+    <child link="forearm_link"/>
+    <origin xyz="0 0 0.30" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.20" upper="2.20" effort="35.0" velocity="1.8"/>
+    <dynamics damping="0.4" friction="0.08"/>
+  </joint>
+
+  <!-- Wrist / gripper palm (Joint 4: wrist pitch) -->
+  <link name="gripper_base_link">
+    <visual>
+      <origin xyz="0 0 0.035" rpy="0 0 0"/>
+      <geometry><box size="0.05 0.13 0.065"/></geometry>
+      <material name="plain_grey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.035" rpy="0 0 0"/>
+      <geometry><box size="0.045 0.12 0.07"/></geometry>
+    </collision>
+    <xacro:inertial_box mass="0.35" x="0.045" y="0.12" z="0.07">
+      <origin xyz="0 0 0.035" rpy="0 0 0"/>
+    </xacro:inertial_box>
+  </link>
+
+  <joint name="wrist_pitch_joint" type="revolute">
+    <parent link="forearm_link"/>
+    <child link="gripper_base_link"/>
+    <origin xyz="0 0 0.26" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.80" upper="1.80" effort="20.0" velocity="2.0"/>
+    <dynamics damping="0.3" friction="0.05"/>
+  </joint>
+</robot>

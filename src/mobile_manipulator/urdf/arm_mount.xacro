@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- Custom square plate fixed on top of chassis -->
+  <link name="arm_mount_plate">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://mobile_manipulator/meshes/arm_mount_plate.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="dark_black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.015" rpy="0 0 0"/>
+      <geometry><box size="0.24 0.22 0.03"/></geometry>
+    </collision>
+    <xacro:inertial_box mass="2.0" x="0.24" y="0.22" z="0.03">
+      <origin xyz="0 0 0.015" rpy="0 0 0"/>
+    </xacro:inertial_box>
+  </link>
+
+  <joint name="arm_mount_plate_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="arm_mount_plate"/>
+    <origin xyz="0.05 0 0.18" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Custom rotating pedestal block (Joint 1: base yaw) -->
+  <link name="arm_pedestal_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://mobile_manipulator/meshes/arm_pedestal_base.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="plain_grey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.05" rpy="0 0 0"/>
+      <geometry><box size="0.12 0.12 0.10"/></geometry>
+    </collision>
+    <xacro:inertial_box mass="1.8" x="0.12" y="0.12" z="0.10">
+      <origin xyz="0 0 0.05" rpy="0 0 0"/>
+    </xacro:inertial_box>
+  </link>
+
+  <joint name="arm_base_yaw_joint" type="revolute">
+    <parent link="arm_mount_plate"/>
+    <child link="arm_pedestal_link"/>
+    <origin xyz="0 0 0.03" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14159" upper="3.14159" effort="50.0" velocity="1.5"/>
+    <dynamics damping="0.5" friction="0.1"/>
+  </joint>
+
+  <!-- Vertical square column rising up to the shoulder joint -->
+  <link name="vertical_column_link">
+    <visual>
+      <origin xyz="0 0 0.09" rpy="0 0 0"/>
+      <geometry><box size="0.075 0.075 0.18"/></geometry>
+      <material name="plain_grey"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0.18" rpy="0 0 0"/>
+      <geometry><box size="0.085 0.10 0.085"/></geometry>
+      <material name="dark_black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.09" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.042" length="0.18"/></geometry>
+    </collision>
+    <xacro:inertial_cylinder mass="1.2" length="0.18" radius="0.042">
+      <origin xyz="0 0 0.09" rpy="0 0 0"/>
+    </xacro:inertial_cylinder>
+  </link>
+
+  <joint name="vertical_column_fixed_joint" type="fixed">
+    <parent link="arm_pedestal_link"/>
+    <child link="vertical_column_link"/>
+    <origin xyz="0 0 0.10" rpy="0 0 0"/>
+  </joint>
+</robot>
